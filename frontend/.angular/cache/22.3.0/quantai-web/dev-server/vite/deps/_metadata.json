@@ -1,0 +1,82 @@
+{
+  "hash": "0f7361e4",
+  "configHash": "539d4fa9",
+  "lockfileHash": "4ebe71c8",
+  "browserHash": "299d14ff",
+  "optimized": {
+    "@angular/common": {
+      "src": "../../../../../../../node_modules/@angular/common/fesm2022/common.mjs",
+      "file": "@angular_common.js",
+      "fileHash": "9b416640",
+      "needsInterop": false
+    },
+    "@angular/common/http": {
+      "src": "../../../../../../../node_modules/@angular/common/fesm2022/http.mjs",
+      "file": "@angular_common_http.js",
+      "fileHash": "7b71362d",
+      "needsInterop": false
+    },
+    "@angular/core": {
+      "src": "../../../../../../../node_modules/@angular/core/fesm2022/core.mjs",
+      "file": "@angular_core.js",
+      "fileHash": "c7524801",
+      "needsInterop": false
+    },
+    "@angular/forms": {
+      "src": "../../../../../../../node_modules/@angular/forms/fesm2022/forms.mjs",
+      "file": "@angular_forms.js",
+      "fileHash": "c74d3c94",
+      "needsInterop": false
+    },
+    "@angular/platform-browser": {
+      "src": "../../../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
+      "file": "@angular_platform-browser.js",
+      "fileHash": "3483c2fa",
+      "needsInterop": false
+    },
+    "@angular/router": {
+      "src": "../../../../../../../node_modules/@angular/router/fesm2022/router.mjs",
+      "file": "@angular_router.js",
+      "fileHash": "6f4dc1cd",
+      "needsInterop": false
+    },
+    "rxjs": {
+      "src": "../../../../../../../node_modules/rxjs/dist/esm5/index.js",
+      "file": "rxjs.js",
+      "fileHash": "fad09745",
+      "needsInterop": false
+    },
+    "zone.js": {
+      "src": "../../../../../../../node_modules/zone.js/fesm2015/zone.js",
+      "file": "zone__js.js",
+      "fileHash": "d0437598",
+      "needsInterop": true
+    }
+  },
+  "chunks": {
+    "_xhr-chunk--Oc1_Bfb": {
+      "file": "_xhr-chunk--Oc1_Bfb.js",
+      "isDynamicEntry": false
+    },
+    "common-DYp-rE1a": {
+      "file": "common-DYp-rE1a.js",
+      "isDynamicEntry": false
+    },
+    "core-C-qBlL0z": {
+      "file": "core-C-qBlL0z.js",
+      "isDynamicEntry": false
+    },
+    "esm5-Doa4YBQt": {
+      "file": "esm5-Doa4YBQt.js",
+      "isDynamicEntry": false
+    },
+    "http-D2GTCnIJ": {
+      "file": "http-D2GTCnIJ.js",
+      "isDynamicEntry": false
+    },
+    "platform-browser-BEpXyJT5": {
+      "file": "platform-browser-BEpXyJT5.js",
+      "isDynamicEntry": false
+    }
+  }
+}

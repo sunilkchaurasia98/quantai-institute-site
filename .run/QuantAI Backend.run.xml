@@ -1,0 +1,8 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="QuantAI Backend" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+    <module name="quantai-institute" />
+    <option name="SPRING_BOOT_MAIN_CLASS" value="in.quantai.institute.QuantAiInstituteApplication" />
+    <option name="ACTIVE_PROFILES" value="local" />
+    <method v="2"><option name="Make" enabled="true" /></method>
+  </configuration>
+</component>
