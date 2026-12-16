@@ -52,3 +52,6 @@ app:
   admin:
     username: ${ADMIN_USERNAME}
     password: ${ADMIN_PASSWORD}
+
+  flyway:
+    locations: classpath:db/postgresql-migration
