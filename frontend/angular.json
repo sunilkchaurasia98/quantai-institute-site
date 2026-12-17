@@ -21,17 +21,37 @@
             "styles": ["src/styles.css"]
           },
           "configurations": {
-            "production": {"optimization": true, "outputHashing": "all", "sourceMap": false},
-            "development": {"optimization": false, "extractLicenses": false, "sourceMap": true}
+            "production": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.production.ts"
+                }
+              ],
+              "optimization": true,
+              "outputHashing": "all",
+              "sourceMap": false
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
           },
           "defaultConfiguration": "production"
         },
         "serve": {
           "builder": "@angular/build:dev-server",
-          "options": {"proxyConfig": "proxy.conf.json"},
+          "options": {
+            "proxyConfig": "proxy.conf.json"
+          },
           "configurations": {
-            "production": {"buildTarget": "quantai-web:build:production"},
-            "development": {"buildTarget": "quantai-web:build:development"}
+            "production": {
+              "buildTarget": "quantai-web:build:production"
+            },
+            "development": {
+              "buildTarget": "quantai-web:build:development"
+            }
           },
           "defaultConfiguration": "development"
         }
