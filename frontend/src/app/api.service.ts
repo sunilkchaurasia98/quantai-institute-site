@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '../environments/environment';
 
 export interface SiteEnquiry {
   id: number;
@@ -28,7 +29,21 @@ export interface EnquiryRequest {
 @Injectable({ providedIn: 'root' })
 export class ApiService {
   private readonly http = inject(HttpClient);
-  private readonly base = '/api/v1';
+  private readonly base = `${this.resolveApiBaseUrl()}/api/v1`;
+
+  private resolveApiBaseUrl(): string {
+    const configured = (environment.apiBaseUrl ?? '').trim().replace(/\/+$/, '');
+    if (configured) return configured;
+
+    // Keep production calls pointed at Spring Boot even if a static build was
+    // created without the production environment replacement/build variable.
+    if (typeof window !== 'undefined' && window.location.hostname.endsWith('.onrender.com')) {
+      return 'https://quantai-institute-site.onrender.com';
+    }
+
+    // Local Angular development uses proxy.conf.json for /api requests.
+    return '';
+  }
 
   submitEnquiry(request: EnquiryRequest): Observable<{ id: number; message: string }> {
     return this.http.post<{ id: number; message: string }>(`${this.base}/public/site-enquiries`, request);

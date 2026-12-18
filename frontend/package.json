@@ -2,7 +2,7 @@
   "name": "quantai-institute-web",
   "version": "1.0.0",
   "private": true,
-  "scripts": {"start": "ng serve --proxy-config proxy.conf.json", "build": "ng build"},
+  "scripts": {"start": "ng serve --proxy-config proxy.conf.json", "build": "node scripts/write-api-url.mjs && ng build"},
   "dependencies": {
     "@angular/common": "^22.0.0",
     "@angular/compiler": "^22.0.0",

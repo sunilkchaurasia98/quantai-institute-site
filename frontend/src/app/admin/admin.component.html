@@ -1,105 +1,22 @@
-<header class="admin-top"><a class="brand" routerLink="/"><span class="brand-mark">Q</span><span>QUANTUM AI<small>ADMIN WORKSPACE</small></span></a><a
-        routerLink="/" class="back-link">← Back to website</a></header>
+<header class="admin-top"><a class="brand" routerLink="/"><span class="brand-mark">Q</span><span>QUANTUM AI<small>ADMIN WORKSPACE</small></span></a><a routerLink="/" class="back-link">← Back to website</a></header>
 <main class="admin-shell">
-    <section class="login-card" *ngIf="!token">
-        <div class="login-mark">Q</div>
-        <span class="kicker">ADMIN ACCESS</span>
-        <h1>Welcome back</h1>
-        <p>Sign in to review website enquiries.</p>
-        <form #loginForm="ngForm" (ngSubmit)="login()"><label>Email<input type="email" name="username"
-                                                                          [(ngModel)]="username" required
-                                                                          autocomplete="username"
-                                                                          placeholder="admin&#64;quantai.in"></label><label>Password<input
-                type="password" name="password" [(ngModel)]="password" required autocomplete="current-password"
-                placeholder="Enter your password"></label>
-            <button class="admin-button" [disabled]="loginBusy || loginForm.invalid">
-                {{ loginBusy ? 'Signing in…' : 'Sign in' }}
-            </button>
-        </form>
-        <p class="error" role="alert" *ngIf="error">{{ error }}</p><a routerLink="/" class="return-link">Return to
-        institute website</a>
-    </section>
-    <section class="dashboard" *ngIf="token">
-        <div class="dashboard-head">
-            <div><span class="kicker">QUANTUM AI COMPUTER INSTITUTE</span>
-                <h1>Enquiry &amp; admission requests</h1>
-                <p>Review course interests and admission enquiries. Call, email, or WhatsApp each prospect from
-                    here.</p></div>
-            <button class="logout-button" (click)="logout()">Sign out</button>
-        </div>
-        <div class="dashboard-stats">
-            <article><span>All enquiries</span><strong>{{ enquiries.length }}</strong></article>
-            <article><span>New</span><strong>{{ countNew() }}</strong></article>
-            <article><span>Admission enquiries</span><strong>{{ countAdmissions() }}</strong></article>
-            <article><span>Other messages</span><strong>{{ countContactMessages() }}</strong></article>
-        </div>
-        <p class="error" role="alert" *ngIf="error">{{ error }}</p>
-        <p class="success" role="status" *ngIf="info">{{ info }}</p>
-        <div class="empty" *ngIf="!busy && enquiries.length === 0">No enquiries yet. New admission forms and contact
-            messages will appear here.
-        </div>
-        <div class="filters" *ngIf="enquiries.length">
-            <input type="search" [(ngModel)]="searchText" placeholder="Search name, phone, course, branch or message"
-                   aria-label="Search enquiries">
-            <select [(ngModel)]="typeFilter" aria-label="Filter enquiry type">
-                <option value="ALL">All enquiry types</option>
-                <option value="ADMISSION">Admission enquiries</option>
-                <option value="CONTACT">Other messages</option>
-            </select>
-            <select [(ngModel)]="statusFilter" aria-label="Filter enquiry status">
-                <option value="ALL">All statuses</option>
-                <option>NEW</option>
-                <option>CONTACTED</option>
-                <option>ADMITTED</option>
-                <option>CLOSED</option>
-            </select>
-        </div>
-        <div class="empty" *ngIf="!busy && enquiries.length > 0 && visibleEnquiries.length === 0">No enquiries match
-            those filters.
-        </div>
-        <div class="table-wrap" *ngIf="visibleEnquiries.length">
-            <table>
-                <thead>
-                <tr>
-                    <th>Visitor</th>
-                    <th>Type / course / branch</th>
-                    <th>Message</th>
-                    <th>Received</th>
-                    <th>Contact</th>
-                    <th>Status</th>
-                </tr>
-                </thead>
-                <tbody>
-                <tr *ngFor="let item of visibleEnquiries">
-                    <td><b>{{ item.fullName }}</b><a *ngIf="item.email"
-                                                     [href]="'mailto:' + item.email">{{ item.email }}</a><a
-                            [href]="'tel:' + item.mobile">{{ item.mobile }}</a></td>
-                    <td><span
-                            class="type-chip">{{ item.enquiryType === 'ADMISSION' ? 'ADMISSION' : 'GENERAL' }}</span><small>{{ item.courseName || 'General enquiry' }}
-                        <ng-container *ngIf="item.branchName"> · {{ item.branchName }}</ng-container>
-                    </small></td>
-                    <td class="message-cell">{{ item.message || '—' }}</td>
-                    <td>{{ item.submittedAt | date:'medium' }}</td>
-                    <td>
-                        <div class="contact-actions"><a [href]="'tel:' + item.mobile">Call</a><a class="whatsapp"
-                                                                                                 [href]="whatsAppLink(item.mobile)"
-                                                                                                 target="_blank"
-                                                                                                 rel="noopener noreferrer">WhatsApp</a><a
-                                *ngIf="item.email" [href]="'mailto:' + item.email">Email</a></div>
-                    </td>
-                    <td><select [value]="item.status" (change)="changeStatus(item, $event)"
-                                [attr.aria-label]="'Update status for ' + item.fullName">
-                        <option>NEW</option>
-                        <option>CONTACTED</option>
-                        <option>ADMITTED</option>
-                        <option>CLOSED</option>
-                    </select></td>
-                </tr>
-                </tbody>
-            </table>
-        </div>
-        <button class="refresh-button" (click)="loadEnquiries()"
-                [disabled]="busy">{{ busy ? 'Loading…' : 'Refresh enquiries' }}
-        </button>
-    </section>
+  <section class="login-card" *ngIf="!token">
+    <div class="login-mark">Q</div><span class="kicker">ADMIN ACCESS</span><h1>Welcome back</h1><p>Sign in to review website enquiries.</p>
+    <form #loginForm="ngForm" (ngSubmit)="login()"><label>Email<input type="email" name="username" [(ngModel)]="username" required autocomplete="username" placeholder="admin&#64;quantai.in"></label><label>Password<input type="password" name="password" [(ngModel)]="password" required autocomplete="current-password" placeholder="Enter your password"></label><button class="admin-button" [disabled]="loginBusy || loginForm.invalid">{{loginBusy ? 'Signing in…' : 'Sign in'}}</button></form>
+    <p class="error" role="alert" *ngIf="error">{{error}}</p><a routerLink="/" class="return-link">Return to institute website</a>
+  </section>
+  <section class="dashboard" *ngIf="token">
+    <div class="dashboard-head"><div><span class="kicker">QUANTUM AI COMPUTER INSTITUTE</span><h1>Enquiry &amp; admission requests</h1><p>Review course interests and admission enquiries. Call, email, or WhatsApp each prospect from here.</p></div><button class="logout-button" (click)="logout()">Sign out</button></div>
+    <div class="dashboard-stats"><article><span>All enquiries</span><strong>{{enquiries.length}}</strong></article><article><span>New</span><strong>{{countNew()}}</strong></article><article><span>Admission enquiries</span><strong>{{countAdmissions()}}</strong></article><article><span>Other messages</span><strong>{{countContactMessages()}}</strong></article></div>
+    <p class="error" role="alert" *ngIf="error">{{error}}</p><p class="success" role="status" *ngIf="info">{{info}}</p>
+    <div class="empty" *ngIf="!busy && enquiries.length === 0">No enquiries yet. New admission forms and contact messages will appear here.</div>
+    <div class="filters" *ngIf="enquiries.length">
+      <input type="search" [(ngModel)]="searchText" placeholder="Search name, phone, course, branch or message" aria-label="Search enquiries">
+      <select [(ngModel)]="typeFilter" aria-label="Filter enquiry type"><option value="ALL">All enquiry types</option><option value="ADMISSION">Admission enquiries</option><option value="CONTACT">Other messages</option></select>
+      <select [(ngModel)]="statusFilter" aria-label="Filter enquiry status"><option value="ALL">All statuses</option><option>NEW</option><option>CONTACTED</option><option>ADMITTED</option><option>CLOSED</option></select>
+    </div>
+    <div class="empty" *ngIf="!busy && enquiries.length > 0 && visibleEnquiries.length === 0">No enquiries match those filters.</div>
+    <div class="table-wrap" *ngIf="visibleEnquiries.length"><table><thead><tr><th>Visitor</th><th>Type / course / branch</th><th>Message</th><th>Received</th><th>Contact</th><th>Status</th></tr></thead><tbody><tr *ngFor="let item of visibleEnquiries"><td><b>{{item.fullName}}</b><a *ngIf="item.email" [href]="'mailto:' + item.email">{{item.email}}</a><a [href]="'tel:' + item.mobile">{{item.mobile}}</a></td><td><span class="type-chip">{{item.enquiryType === 'ADMISSION' ? 'ADMISSION' : 'GENERAL'}}</span><small>{{item.courseName || 'General enquiry'}}<ng-container *ngIf="item.branchName"> · {{item.branchName}}</ng-container></small></td><td class="message-cell">{{item.message || '—'}}</td><td>{{item.submittedAt | date:'medium'}}</td><td><div class="contact-actions"><a [href]="'tel:' + item.mobile">Call</a><a class="whatsapp" [href]="whatsAppLink(item.mobile)" target="_blank" rel="noopener noreferrer">WhatsApp</a><a *ngIf="item.email" [href]="'mailto:' + item.email">Email</a></div></td><td><select [value]="item.status" (change)="changeStatus(item, $event)" [attr.aria-label]="'Update status for ' + item.fullName"><option>NEW</option><option>CONTACTED</option><option>ADMITTED</option><option>CLOSED</option></select></td></tr></tbody></table></div>
+    <button class="refresh-button" (click)="loadEnquiries()" [disabled]="busy">{{busy ? 'Loading…' : 'Refresh enquiries'}}</button>
+  </section>
 </main>
