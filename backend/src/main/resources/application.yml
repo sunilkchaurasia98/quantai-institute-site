@@ -47,6 +47,8 @@ spring:
     username: ${DB_USER}
     password: ${DB_PASSWORD}
 app:
+  cors:
+    allowed-origins: "${CORS_ALLOWED_ORIGINS:https://quantai-ai-institute.onrender.com}"
   jwt:
     secret: ${JWT_SECRET}
   admin:
